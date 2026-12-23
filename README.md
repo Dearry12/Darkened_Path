@@ -116,9 +116,11 @@ The rules and the visuals are kept apart.
 
 ```mermaid
 flowchart LR
-    Game["<b>Game</b><br/>SpriteKit, sound, touch"] -- "movement, time" --> Core["<b>Core</b><br/>rules, enemies, loot, saves"]
-    Core -- "events: hit, enemy defeated" --> Game
+    Game["<b>Game</b><br/>SpriteKit, sound, touch"] -- "input" --> Core["<b>Core</b><br/>rules, enemies, loot, saves"]
+    Core -- "events" --> Game
 ```
+
+Game sends touch input and time to Core. Core answers with events, such as a hit or a defeated enemy, and Game turns them into animation and sound.
 
 - **`Darkened Path/Core`** holds every rule and imports only Foundation. It moves in fixed steps of 1/60 second and uses a seeded random generator, so the same seed always gives the same run.
 - **`Darkened Path/Game`** draws what happens, plays the sound, and reads touch input.
