@@ -42,7 +42,7 @@ enum RoomType: String, Codable, CaseIterable {
         switch self {
         case .battle: return "A fight. One boon afterwards."
         case .elite: return "Tougher foes. Two boons afterwards."
-        case .treasure: return "No fight. Choose a relic."
+        case .treasure: return "No fight. A relic, or an enhancement."
         case .shrine: return "No fight. A blessing, or a stronger curse."
         case .rest: return "No fight. Heal, or kindle the lantern."
         case .boss: return "The Grave Warden."

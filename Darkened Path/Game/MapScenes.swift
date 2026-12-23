@@ -329,7 +329,7 @@ final class DungeonMapScene: MenuBaseScene {
         infoTitle.fontColor = color
         infoFrame?.color = color
         infoName.text = node.encounter?.name ?? ""
-        infoHint.text = node.type.hint
+        infoHint.text = node.type == .boss ? expedition.region.bossName + "." : node.type.hint
         infoFloor.text = "FLOOR \(Roman.numeral(node.layer + 1)) OF \(Roman.numeral(expedition.totalRooms))"
         infoReward.text = node.type.rewardText
         infoReward.fontColor = color

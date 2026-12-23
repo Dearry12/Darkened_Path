@@ -35,10 +35,10 @@ enum GuideContent {
     static var basics: GuidePage {
         GuidePage(tab: "BASICS", title: "HOW TO FIGHT", subtitle: "Movement is defence. Stillness is attack.", entries: [
             GuideEntry(heading: "MOVE", text: "Drag anywhere to move. The joystick appears under your finger and vanishes when you let go."),
-            GuideEntry(heading: "STOP TO STRIKE", text: "The Vessel attacks on its own whenever you stand still. Moving cancels a swing. A gold ring marks the target."),
-            GuideEntry(heading: "READ THE TELEGRAPH", text: "Red shapes on the floor are attacks about to land. Step out before they fill.", color: Palette.blood),
+            GuideEntry(heading: "STOP TO STRIKE", text: "The Vessel attacks on its own whenever you stand still. Moving cancels a swing. A teal ring marks a target in reach."),
+            GuideEntry(heading: "READ THE TELEGRAPH", text: "Purple shapes on the floor are attacks about to land. Step out before they fill.", color: Palette.voidBright),
             GuideEntry(heading: "PERFECT DODGE", text: "Leaving a telegraph at the very last moment grants a burst of lantern energy.", color: Palette.emberlight),
-            GuideEntry(heading: "EXPOSED FOES", text: "Foes ringed in a gold dashed circle take extra damage. A Pulse or a broken charge exposes them."),
+            GuideEntry(heading: "EXPOSED FOES", text: "Foes ringed in a gold dashed circle take 35% more damage. Your Pulse exposes them for a few seconds."),
         ])
     }
 
@@ -84,7 +84,7 @@ enum GuideContent {
         GuidePage(tab: "LOOT", title: "MASTERY & LOOT", subtitle: "What you carry out of the dark is yours to keep.", entries: [
             GuideEntry(heading: "MASTERY", text: "Kills with a weapon raise its mastery: II at 40, III at 120, IV at 250. Each level opens new enhancements."),
             GuideEntry(heading: "RARITY", text: "Common, Rare, Epic, Legendary: more damage and up to three affixes.", color: Rarity.legendary.color),
-            GuideEntry(heading: "DROPS", text: "Bosses always drop a weapon, elites 40%, treasure 30%. You decide at the end of the expedition, win or lose."),
+            GuideEntry(heading: "DROPS", text: "Bosses always drop a weapon, elites 40%, treasure 30%, with better odds in Region II. You decide at the end of the expedition, win or lose."),
             GuideEntry(heading: "EQUIP OR SALVAGE", text: "Equipping replaces the weapon of that type; the old one melts into Embers.", color: Rarity.rare.color),
             GuideEntry(heading: "EMBERS & THE SANCTUM", text: "Every expedition earns Embers, more the deeper you go. Spend them on permanent talents in the Sanctum, or temper weapons in the Armory.", color: Palette.relic),
         ])
