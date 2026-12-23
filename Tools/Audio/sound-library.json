@@ -1,0 +1,1772 @@
+{
+  "manifestVersion": "1.0.0",
+  "description": "Darkened Path sound library. Every effect is a real, pre-rendered WAV built offline by Tools/Audio/foley.py and levelled by loudness (peakLoudnessDb = loudest 50 ms, dB RMS). Choose sounds from these labels; keep them accurate when a sound changes.",
+  "labelingGuide": {
+    "vocabularies": {
+      "tone": [
+        "soft",
+        "sharp",
+        "warm",
+        "bright",
+        "dark",
+        "neutral",
+        "crisp",
+        "muted"
+      ],
+      "character": [
+        "subtle",
+        "impactful",
+        "clean",
+        "premium",
+        "minimal",
+        "playful",
+        "mechanical",
+        "organic",
+        "digital",
+        "tactile",
+        "airy",
+        "punchy"
+      ],
+      "intensity": [
+        "barely-there",
+        "low",
+        "medium",
+        "medium-high",
+        "high"
+      ]
+    },
+    "palette": "Bone, iron, wood, parchment, lantern glass, fire and stone in Region I; water, brine and a flooded-cave reverb in Region II. No digital blips.",
+    "rules": [
+      "Frequent events (steps, taps, hits) stay short and low; high intensity is for rare moments.",
+      "Pairs stay symmetric: open/close, toggle on/off, confirm/back.",
+      "Region II swaps stone for water versions of telegraph, projectile, spawn and boss roar.",
+      "Loot reveals must escalate with rarity and the legendary peal must stay exclusive."
+    ]
+  },
+  "sounds": [
+    {
+      "id": "ui-tap",
+      "swiftCase": "Sound.ui",
+      "file": "Darkened Path/Audio/sfx_ui_tap.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "tap",
+      "tone": "dark",
+      "character": "tactile",
+      "durationMs": 419,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "A dry bone tick over a small wooden knock, gone in a breath.",
+      "feeling": "Quiet acknowledgement that belongs to the crypt, not a phone.",
+      "bestContexts": [
+        "secondary buttons",
+        "list rows",
+        "map node highlight",
+        "weapon tabs"
+      ],
+      "avoidContexts": [
+        "primary actions",
+        "rapid repeats under 50 ms"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -27.0,
+      "gameEvent": "Secondary ButtonNode press, selecting a map node",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ui-confirm",
+      "swiftCase": "Sound.uiConfirm",
+      "file": "Darkened Path/Audio/sfx_ui_confirm.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "click",
+      "tone": "warm",
+      "character": "premium",
+      "durationMs": 1364,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "An iron latch catches, then a soft pair of lantern-glass notes ring out.",
+      "feeling": "Decisive and inviting: the lantern opens for you.",
+      "bestContexts": [
+        "primary buttons",
+        "DESCEND",
+        "BEGIN EXPEDITION",
+        "RETURN HOME"
+      ],
+      "avoidContexts": [
+        "secondary buttons",
+        "repeated taps"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -22.0,
+      "gameEvent": "Primary ButtonNode press",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ui-back",
+      "swiftCase": "Sound.uiBack",
+      "file": "Darkened Path/Audio/sfx_ui_back.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "nav-back",
+      "tone": "muted",
+      "character": "organic",
+      "durationMs": 573,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "A short falling breath of air and a low wooden knock.",
+      "feeling": "Stepping back without fuss.",
+      "bestContexts": [
+        "BACK",
+        "RETURN TO TITLE",
+        "ghost buttons"
+      ],
+      "avoidContexts": [
+        "confirming",
+        "rewards"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -27.0,
+      "gameEvent": "Ghost ButtonNode press",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ui-page",
+      "swiftCase": "Sound.uiPage",
+      "file": "Darkened Path/Audio/sfx_ui_page.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "tab-switch",
+      "tone": "bright",
+      "character": "organic",
+      "durationMs": 502,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "A brittle parchment page turning, crackle riding a soft swish.",
+      "feeling": "Leafing through an old journal.",
+      "bestContexts": [
+        "Guide pages and tabs",
+        "Armory OVERVIEW/ENHANCEMENTS tabs"
+      ],
+      "avoidContexts": [
+        "buttons that change game state"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -28.0,
+      "gameEvent": "Guide next/tab, Armory tab",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ui-deny",
+      "swiftCase": "Sound.uiDeny",
+      "file": "Darkened Path/Audio/sfx_ui_deny.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "error",
+      "tone": "dark",
+      "character": "subtle",
+      "durationMs": 589,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "medium",
+      "energy": "A dull, damped iron thunk with a faint chain rattle, no ring.",
+      "feeling": "A firm 'not yet' without scolding.",
+      "bestContexts": [
+        "unaffordable talent",
+        "locked or disabled action"
+      ],
+      "avoidContexts": [
+        "success moments",
+        "anything frequent"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -23.0,
+      "gameEvent": "Sanctum buy with too few Embers",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ui-open",
+      "swiftCase": "Sound.uiOpen",
+      "file": "Darkened Path/Audio/sfx_ui_open.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "modal-open",
+      "tone": "neutral",
+      "character": "airy",
+      "durationMs": 1235,
+      "durationBand": "long (>1s)",
+      "intensity": "low",
+      "energy": "Heavy cloth sweeping upward and a tiny glass tink as it settles.",
+      "feeling": "A cloak parting to show something.",
+      "bestContexts": [
+        "pause menu",
+        "Guide opened from the map or pause"
+      ],
+      "avoidContexts": [
+        "closing",
+        "frequent overlays"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -24.0,
+      "gameEvent": "Pause, Guide open",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ui-close",
+      "swiftCase": "Sound.uiClose",
+      "file": "Darkened Path/Audio/sfx_ui_close.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "modal-close",
+      "tone": "muted",
+      "character": "airy",
+      "durationMs": 988,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "The same cloth falling back down, ending on a soft low settle.",
+      "feeling": "The cloak closes; back to the dark.",
+      "bestContexts": [
+        "RESUME",
+        "closing an overlay"
+      ],
+      "avoidContexts": [
+        "opening",
+        "confirming a reward"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -25.0,
+      "gameEvent": "Resume from pause",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ui-toggle-on",
+      "swiftCase": "Sound.uiToggleOn",
+      "file": "Darkened Path/Audio/sfx_ui_toggle_on.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "toggle",
+      "tone": "crisp",
+      "character": "mechanical",
+      "durationMs": 641,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "A bright two-stage iron latch with a faint glass glint.",
+      "feeling": "Something engaged.",
+      "bestContexts": [
+        "settings toggled on"
+      ],
+      "avoidContexts": [
+        "toggled off"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -26.0,
+      "gameEvent": "Pause settings ON",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ui-toggle-off",
+      "swiftCase": "Sound.uiToggleOff",
+      "file": "Darkened Path/Audio/sfx_ui_toggle_off.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "toggle",
+      "tone": "muted",
+      "character": "mechanical",
+      "durationMs": 411,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "The latch released lower, no glint.",
+      "feeling": "Something disengaged.",
+      "bestContexts": [
+        "settings toggled off"
+      ],
+      "avoidContexts": [
+        "toggled on"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -27.0,
+      "gameEvent": "Pause settings OFF",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "boon-pick",
+      "swiftCase": "Sound.boonPick",
+      "file": "Darkened Path/Audio/sfx_boon_pick.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "success",
+      "tone": "warm",
+      "character": "impactful",
+      "durationMs": 1690,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A flame catches with a whoomp, sparks crackle, two glass notes bloom above it.",
+      "feeling": "The lantern accepts a blessing.",
+      "bestContexts": [
+        "choosing a blessing, relic or curse"
+      ],
+      "avoidContexts": [
+        "weapon enhancements",
+        "routine UI"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -20.0,
+      "gameEvent": "Reward card: boon",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "enhance-pick",
+      "swiftCase": "Sound.enhancePick",
+      "file": "Darkened Path/Audio/sfx_enhance_pick.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "unlock",
+      "tone": "bright",
+      "character": "impactful",
+      "durationMs": 2020,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "One hammer blow on an anvil, a spray of sparks and a humming glass overtone.",
+      "feeling": "Your weapon is reforged and stronger.",
+      "bestContexts": [
+        "choosing a weapon enhancement"
+      ],
+      "avoidContexts": [
+        "boons",
+        "UI taps"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -19.0,
+      "gameEvent": "Reward card: enhancement",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "talent-buy",
+      "swiftCase": "Sound.talentBuy",
+      "file": "Darkened Path/Audio/sfx_talent_buy.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "achievement",
+      "tone": "warm",
+      "character": "premium",
+      "durationMs": 3041,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "Embers pour into a brazier, catch with a deep whoomp, a low bell tolls once.",
+      "feeling": "A permanent gift, earned with care.",
+      "bestContexts": [
+        "buying a Sanctum talent"
+      ],
+      "avoidContexts": [
+        "anything inside a run",
+        "denied purchase"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -19.0,
+      "gameEvent": "Sanctum buy",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "loot-common",
+      "swiftCase": "Sound.lootCommon",
+      "file": "Darkened Path/Audio/sfx_loot_common.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "pop",
+      "tone": "neutral",
+      "character": "organic",
+      "durationMs": 1290,
+      "durationBand": "long (>1s)",
+      "intensity": "low",
+      "energy": "A cloth pouch drops, metal clinks inside, one faint note.",
+      "feeling": "Something small but useful.",
+      "bestContexts": [
+        "common weapon revealed"
+      ],
+      "avoidContexts": [
+        "rare or better loot"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -22.0,
+      "gameEvent": "Loot reveal: Common",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "loot-rare",
+      "swiftCase": "Sound.lootRare",
+      "file": "Darkened Path/Audio/sfx_loot_rare.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "success",
+      "tone": "bright",
+      "character": "clean",
+      "durationMs": 2039,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "Two clear glass notes a fifth apart over a soft thud.",
+      "feeling": "A cool gleam: worth a look.",
+      "bestContexts": [
+        "rare weapon revealed"
+      ],
+      "avoidContexts": [
+        "common loot",
+        "legendary loot"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -20.0,
+      "gameEvent": "Loot reveal: Rare",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "loot-epic",
+      "swiftCase": "Sound.lootEpic",
+      "file": "Darkened Path/Audio/sfx_loot_epic.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "achievement",
+      "tone": "warm",
+      "character": "premium",
+      "durationMs": 3925,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "A rising swell, then three bells climbing over a two-voice choir.",
+      "feeling": "Wonder: this one is special.",
+      "bestContexts": [
+        "epic weapon revealed"
+      ],
+      "avoidContexts": [
+        "common or rare loot",
+        "combat"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -18.0,
+      "gameEvent": "Loot reveal: Epic",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "loot-legendary",
+      "swiftCase": "Sound.lootLegendary",
+      "file": "Darkened Path/Audio/sfx_loot_legendary.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "achievement",
+      "tone": "warm",
+      "character": "impactful",
+      "durationMs": 5180,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A long rising rush, a deep boom, a four-bell peal, a full choir chord and drifting embers.",
+      "feeling": "Awe. The rarest find in the game.",
+      "bestContexts": [
+        "legendary weapon revealed"
+      ],
+      "avoidContexts": [
+        "anything else; it must stay rare"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -16.0,
+      "gameEvent": "Loot reveal: Legendary",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "equip",
+      "swiftCase": "Sound.equip",
+      "file": "Darkened Path/Audio/sfx_equip.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "select",
+      "tone": "crisp",
+      "character": "tactile",
+      "durationMs": 1135,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "Leather creaks, a blade scrapes out of its sheath and rings.",
+      "feeling": "Ready in hand.",
+      "bestContexts": [
+        "equipping a weapon",
+        "switching weapon tab in the Armory"
+      ],
+      "avoidContexts": [
+        "menus without weapons"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -22.0,
+      "gameEvent": "Loot equip, Armory weapon tab",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "temper",
+      "swiftCase": "Sound.temper",
+      "file": "Darkened Path/Audio/sfx_temper.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "unlock",
+      "tone": "bright",
+      "character": "mechanical",
+      "durationMs": 2126,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "Three hammer strikes on an anvil, each lower, sparks, then the hiss and bubble of quenching.",
+      "feeling": "Patient craft paying off.",
+      "bestContexts": [
+        "tempering a weapon"
+      ],
+      "avoidContexts": [
+        "fast repeated actions"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -19.0,
+      "gameEvent": "Armory TEMPER",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "map-select",
+      "swiftCase": "Sound.mapSelect",
+      "file": "Darkened Path/Audio/sfx_map_select.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "nav-forward",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 739,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "Two footsteps on stone with the lantern chain jingling.",
+      "feeling": "Setting off down the chosen path.",
+      "bestContexts": [
+        "entering a map node"
+      ],
+      "avoidContexts": [
+        "menus outside the dungeon"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -27.0,
+      "gameEvent": "Map: enter room",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "rest",
+      "swiftCase": "Sound.rest",
+      "file": "Darkened Path/Audio/sfx_rest.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "success",
+      "tone": "warm",
+      "character": "organic",
+      "durationMs": 3598,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A crackling hearth fades in under a low, two-voice hum.",
+      "feeling": "Safety, for a moment.",
+      "bestContexts": [
+        "choosing to mend at a rest room"
+      ],
+      "avoidContexts": [
+        "combat"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -22.0,
+      "gameEvent": "Reward option: mend",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "descend",
+      "swiftCase": "Sound.descend",
+      "file": "Darkened Path/Audio/sfx_descend.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "transition",
+      "tone": "dark",
+      "character": "impactful",
+      "durationMs": 5042,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "A deep rumble and grinding stone fall away; water drips; a low bell in a flooded cave.",
+      "feeling": "Dread and resolve: going deeper.",
+      "bestContexts": [
+        "choosing DESCEND after a boss"
+      ],
+      "avoidContexts": [
+        "returning home"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -18.0,
+      "gameEvent": "Descend button",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "embers",
+      "swiftCase": "Sound.embers",
+      "file": "Darkened Path/Audio/sfx_embers.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "coin",
+      "tone": "warm",
+      "character": "organic",
+      "durationMs": 1813,
+      "durationBand": "long (>1s)",
+      "intensity": "low",
+      "energy": "Rising crackle of embers ending on a small high glint.",
+      "feeling": "Your effort was kept.",
+      "bestContexts": [
+        "Embers earned on the result screen"
+      ],
+      "avoidContexts": [
+        "combat"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -22.0,
+      "gameEvent": "Result screen",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "heartbeat",
+      "swiftCase": "Sound.heartbeat",
+      "file": "Darkened Path/Audio/sfx_heartbeat.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "warning",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 364,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "A muffled lub-dub felt more than heard, under 220 Hz.",
+      "feeling": "Pressure: you are close to death.",
+      "bestContexts": [
+        "health below 30%, repeating, faster as it falls"
+      ],
+      "avoidContexts": [
+        "UI",
+        "loud moments"
+      ],
+      "recommendedVolume": 0.7,
+      "peakLoudnessDb": -18.0,
+      "gameEvent": "Low health loop",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "hurt",
+      "swiftCase": "Sound.hurt",
+      "file": "Darkened Path/Audio/sfx_hurt.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "error",
+      "tone": "dark",
+      "character": "punchy",
+      "durationMs": 872,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "high",
+      "energy": "A heavy body blow with a short clatter of the lantern.",
+      "feeling": "Pain: you were hit.",
+      "bestContexts": [
+        "player takes damage"
+      ],
+      "avoidContexts": [
+        "enemy damage"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -11.0,
+      "gameEvent": "playerHit",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ward-block",
+      "swiftCase": "Sound.wardBlock",
+      "file": "Darkened Path/Audio/sfx_ward_block.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "success",
+      "tone": "bright",
+      "character": "clean",
+      "durationMs": 1670,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A struck glass bowl rings out over a sharp contact.",
+      "feeling": "Protected.",
+      "bestContexts": [
+        "ward absorbs a hit"
+      ],
+      "avoidContexts": [
+        "taking damage"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -16.0,
+      "gameEvent": "shieldBlocked",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "pulse",
+      "swiftCase": "Sound.pulse",
+      "file": "Darkened Path/Audio/sfx_pulse.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "whoosh",
+      "tone": "warm",
+      "character": "impactful",
+      "durationMs": 1654,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A deep whoomp blooms into a fire roar with crackling embers.",
+      "feeling": "Power released.",
+      "bestContexts": [
+        "lantern Pulse"
+      ],
+      "avoidContexts": [
+        "UI"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -10.0,
+      "gameEvent": "pulse",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "pulse-ready",
+      "swiftCase": "Sound.pulseReady",
+      "file": "Darkened Path/Audio/sfx_pulse_ready.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "notification",
+      "tone": "bright",
+      "character": "clean",
+      "durationMs": 1568,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A flame ignites upward and a small chime rings.",
+      "feeling": "Ready.",
+      "bestContexts": [
+        "lantern full",
+        "kindle at a rest room"
+      ],
+      "avoidContexts": [
+        "frequent events"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -17.0,
+      "gameEvent": "Pulse ready, kindle",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "perfect",
+      "swiftCase": "Sound.perfect",
+      "file": "Darkened Path/Audio/sfx_perfect.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "success",
+      "tone": "bright",
+      "character": "airy",
+      "durationMs": 890,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "medium",
+      "energy": "A fast air rush with a high glint.",
+      "feeling": "Precise and clean.",
+      "bestContexts": [
+        "perfect dodge",
+        "Second Wind"
+      ],
+      "avoidContexts": [
+        "damage"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -18.0,
+      "gameEvent": "perfectDodge",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "step",
+      "swiftCase": "Sound.step",
+      "file": "Darkened Path/Audio/sfx_step.wav",
+      "format": "wav",
+      "variants": 5,
+      "category": "tap",
+      "tone": "neutral",
+      "character": "organic",
+      "durationMs": 473,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "barely-there",
+      "energy": "Heel on stone, grit and a cloth brush.",
+      "feeling": "Presence, unnoticed.",
+      "bestContexts": [
+        "every other footstep while moving"
+      ],
+      "avoidContexts": [
+        "anything else"
+      ],
+      "recommendedVolume": 0.5,
+      "peakLoudnessDb": -27.0,
+      "gameEvent": "Movement",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "slash",
+      "swiftCase": "Sound.slash",
+      "file": "Darkened Path/Audio/sfx_slash.wav",
+      "format": "wav",
+      "variants": 4,
+      "category": "whoosh",
+      "tone": "neutral",
+      "character": "airy",
+      "durationMs": 816,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "medium",
+      "energy": "A mid blade swoosh with a faint ring.",
+      "feeling": "A clean cut.",
+      "bestContexts": [
+        "generic blade swing (fallback)"
+      ],
+      "avoidContexts": [
+        "staff"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -19.0,
+      "gameEvent": "Fallback swing",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "swing-heavy",
+      "swiftCase": "Sound.swingHeavy",
+      "file": "Darkened Path/Audio/sfx_swing_heavy.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "whoosh",
+      "tone": "dark",
+      "character": "impactful",
+      "durationMs": 891,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "medium",
+      "energy": "A long, low wall of air pushed by a big blade, cloth moving with it.",
+      "feeling": "Weight and commitment.",
+      "bestContexts": [
+        "Greatsword attack"
+      ],
+      "avoidContexts": [
+        "daggers",
+        "staff"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -18.0,
+      "gameEvent": "Greatsword playerSlash",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "swing-reap",
+      "swiftCase": "Sound.swingReap",
+      "file": "Darkened Path/Audio/sfx_swing_reap.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "whoosh",
+      "tone": "neutral",
+      "character": "airy",
+      "durationMs": 1030,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A wide airy arc whose blade sings upward, a pendant chain ticking at the end.",
+      "feeling": "A reaper's sweep.",
+      "bestContexts": [
+        "Scythe attack"
+      ],
+      "avoidContexts": [
+        "daggers",
+        "staff"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -19.0,
+      "gameEvent": "Scythe playerSlash",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "swing-quick",
+      "swiftCase": "Sound.swingQuick",
+      "file": "Darkened Path/Audio/sfx_swing_quick.wav",
+      "format": "wav",
+      "variants": 4,
+      "category": "swipe",
+      "tone": "bright",
+      "character": "airy",
+      "durationMs": 508,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "low",
+      "energy": "A tiny high flick of air with a glint.",
+      "feeling": "Speed.",
+      "bestContexts": [
+        "Twin Daggers attack",
+        "Thousand Cuts strikes"
+      ],
+      "avoidContexts": [
+        "heavy weapons"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -21.0,
+      "gameEvent": "Daggers playerSlash",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "cast",
+      "swiftCase": "Sound.cast",
+      "file": "Darkened Path/Audio/sfx_cast.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "whoosh",
+      "tone": "bright",
+      "character": "airy",
+      "durationMs": 1018,
+      "durationBand": "long (>1s)",
+      "intensity": "low",
+      "energy": "A rising breath with sparkles, a low thrum and a crystal ring.",
+      "feeling": "Arcane focus.",
+      "bestContexts": [
+        "Hollow Staff bolt"
+      ],
+      "avoidContexts": [
+        "blades"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -20.0,
+      "gameEvent": "playerCast",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "hit",
+      "swiftCase": "Sound.hit",
+      "file": "Darkened Path/Audio/sfx_hit.wav",
+      "format": "wav",
+      "variants": 4,
+      "category": "pop",
+      "tone": "neutral",
+      "character": "punchy",
+      "durationMs": 687,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "medium",
+      "energy": "A body thump with a quick bone crunch.",
+      "feeling": "Connection.",
+      "bestContexts": [
+        "Daggers landing",
+        "light blows"
+      ],
+      "avoidContexts": [
+        "heavy weapons"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -14.0,
+      "gameEvent": "enemyHit (daggers)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "hit-heavy",
+      "swiftCase": "Sound.hitHeavy",
+      "file": "Darkened Path/Audio/sfx_hit_heavy.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "pop",
+      "tone": "dark",
+      "character": "punchy",
+      "durationMs": 857,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "medium-high",
+      "energy": "A deep thud, wet weight and a cracking of bone, with sub weight below.",
+      "feeling": "Crushing force.",
+      "bestContexts": [
+        "Greatsword and Scythe landing"
+      ],
+      "avoidContexts": [
+        "daggers",
+        "staff"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -13.0,
+      "gameEvent": "enemyHit (greatsword, scythe)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "hit-arcane",
+      "swiftCase": "Sound.hitArcane",
+      "file": "Darkened Path/Audio/sfx_hit_arcane.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "pop",
+      "tone": "bright",
+      "character": "crisp",
+      "durationMs": 836,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "medium",
+      "energy": "A dry zap, a spray of tiny glass sparks and a light thump.",
+      "feeling": "Magic striking home.",
+      "bestContexts": [
+        "Staff bolt landing"
+      ],
+      "avoidContexts": [
+        "blades"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -16.0,
+      "gameEvent": "enemyHit (staff)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "crit",
+      "swiftCase": "Sound.crit",
+      "file": "Darkened Path/Audio/sfx_crit.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "pop",
+      "tone": "sharp",
+      "character": "impactful",
+      "durationMs": 1011,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A heavy hit plus a ringing clang, low boom and sparks.",
+      "feeling": "A devastating blow.",
+      "bestContexts": [
+        "critical hit"
+      ],
+      "avoidContexts": [
+        "ordinary hits"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -11.0,
+      "gameEvent": "enemyHit critical",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "special-verdict",
+      "swiftCase": "Sound.specialVerdict",
+      "file": "Darkened Path/Audio/sfx_special_verdict.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "whoosh",
+      "tone": "dark",
+      "character": "impactful",
+      "durationMs": 1457,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A ground-shaking boom, a ringing clang and falling debris.",
+      "feeling": "Judgement lands.",
+      "bestContexts": [
+        "Greatsword Verdict",
+        "Verdict of Ruin strike"
+      ],
+      "avoidContexts": [
+        "small hits"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -12.0,
+      "gameEvent": "weaponSpecial verdict",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "special-resonance",
+      "swiftCase": "Sound.specialResonance",
+      "file": "Darkened Path/Audio/sfx_special_resonance.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "whoosh",
+      "tone": "warm",
+      "character": "impactful",
+      "durationMs": 2225,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "A glass harmonic swells and bursts into flame.",
+      "feeling": "Built-up power breaking free.",
+      "bestContexts": [
+        "Staff Resonance Burst"
+      ],
+      "avoidContexts": [
+        "blades"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -14.0,
+      "gameEvent": "weaponSpecial resonanceBurst",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "special-soul",
+      "swiftCase": "Sound.specialSoul",
+      "file": "Darkened Path/Audio/sfx_special_soul.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "whoosh",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 1709,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "A ghostly rush and a falling breathy wail over two low voices.",
+      "feeling": "Souls torn loose.",
+      "bestContexts": [
+        "Scythe Soul Burst"
+      ],
+      "avoidContexts": [
+        "bright moments"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -14.0,
+      "gameEvent": "weaponSpecial soulBurst",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "special-crimson",
+      "swiftCase": "Sound.specialCrimson",
+      "file": "Darkened Path/Audio/sfx_special_crimson.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "swipe",
+      "tone": "sharp",
+      "character": "punchy",
+      "durationMs": 682,
+      "durationBand": "medium (300ms-1s)",
+      "intensity": "medium-high",
+      "energy": "Four rapid flicks, a meaty hit and a spatter.",
+      "feeling": "A bloody flurry.",
+      "bestContexts": [
+        "Daggers Crimson Burst"
+      ],
+      "avoidContexts": [
+        "heavy weapons"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -14.0,
+      "gameEvent": "weaponSpecial crimsonBurst",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ult-greatsword",
+      "swiftCase": "Sound.ultGreatsword",
+      "file": "Darkened Path/Audio/sfx_ult_greatsword.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "transition",
+      "tone": "dark",
+      "character": "impactful",
+      "durationMs": 2286,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A low drone and rushing air climb for a second, then a bright blade shing.",
+      "feeling": "Power gathering for one terrible swing.",
+      "bestContexts": [
+        "Greatsword ultimate start"
+      ],
+      "avoidContexts": [
+        "other weapons"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -13.0,
+      "gameEvent": "ultimateStarted greatsword",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ult-staff",
+      "swiftCase": "Sound.ultStaff",
+      "file": "Darkened Path/Audio/sfx_ult_staff.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "transition",
+      "tone": "bright",
+      "character": "premium",
+      "durationMs": 2465,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "A high choir with a falling cascade of glass notes.",
+      "feeling": "The sky opens.",
+      "bestContexts": [
+        "Staff ultimate start"
+      ],
+      "avoidContexts": [
+        "other weapons"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -15.0,
+      "gameEvent": "ultimateStarted staff",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ult-scythe",
+      "swiftCase": "Sound.ultScythe",
+      "file": "Darkened Path/Audio/sfx_ult_scythe.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "transition",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 3180,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "Wind howls down through low voices while a deep bell tolls.",
+      "feeling": "Death itself arrives.",
+      "bestContexts": [
+        "Scythe ultimate start"
+      ],
+      "avoidContexts": [
+        "other weapons"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -13.0,
+      "gameEvent": "ultimateStarted scythe",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "ult-daggers",
+      "swiftCase": "Sound.ultDaggers",
+      "file": "Darkened Path/Audio/sfx_ult_daggers.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "transition",
+      "tone": "sharp",
+      "character": "punchy",
+      "durationMs": 1491,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "Nine flicks accelerating into a blur over a shadowy hiss.",
+      "feeling": "Too fast to follow.",
+      "bestContexts": [
+        "Daggers ultimate start"
+      ],
+      "avoidContexts": [
+        "other weapons"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -14.0,
+      "gameEvent": "ultimateStarted daggers",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "star-impact",
+      "swiftCase": "Sound.starImpact",
+      "file": "Darkened Path/Audio/sfx_star_impact.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "pop",
+      "tone": "bright",
+      "character": "impactful",
+      "durationMs": 1294,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A falling whistle, a crystal shattering and a soft boom.",
+      "feeling": "A star lands.",
+      "bestContexts": [
+        "Staff ultimate star strikes"
+      ],
+      "avoidContexts": [
+        "frequent hits"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -15.0,
+      "gameEvent": "ultimateStrike (staff)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "kill",
+      "swiftCase": "Sound.kill",
+      "file": "Darkened Path/Audio/sfx_kill.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "delete",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 1060,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A body collapses into a clatter of bones and dust.",
+      "feeling": "Ended.",
+      "bestContexts": [
+        "Hollowling, Sentinel, Bone Lancer deaths"
+      ],
+      "avoidContexts": [
+        "spirits",
+        "drowned enemies"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -16.0,
+      "gameEvent": "enemyKilled (bone)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "kill-spirit",
+      "swiftCase": "Sound.killSpirit",
+      "file": "Darkened Path/Audio/sfx_kill_spirit.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "delete",
+      "tone": "bright",
+      "character": "airy",
+      "durationMs": 1478,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A small pop, then a breathy sigh falling away with glass shimmer.",
+      "feeling": "A spirit released.",
+      "bestContexts": [
+        "Gloom Caster, Watcher deaths"
+      ],
+      "avoidContexts": [
+        "bone or drowned enemies"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -17.0,
+      "gameEvent": "enemyKilled (spirit)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "kill-drowned",
+      "swiftCase": "Sound.killDrowned",
+      "file": "Darkened Path/Audio/sfx_kill_drowned.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "delete",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 1709,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A body slumps into water: thud, splash and gurgling bubbles in a flooded cave.",
+      "feeling": "Returned to the deep.",
+      "bestContexts": [
+        "Drowned Husk, Lamprey deaths"
+      ],
+      "avoidContexts": [
+        "Region I enemies"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -16.0,
+      "gameEvent": "enemyKilled (drowned)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "boss-death",
+      "swiftCase": "Sound.bossDeath",
+      "file": "Darkened Path/Audio/sfx_boss_death.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "achievement",
+      "tone": "dark",
+      "character": "impactful",
+      "durationMs": 5291,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A dying roar sinks for seconds while the body crashes down, stone crumbles and a bell tolls.",
+      "feeling": "Triumph earned through dread.",
+      "bestContexts": [
+        "Grave Warden and Drowned Matriarch deaths"
+      ],
+      "avoidContexts": [
+        "anything else"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -12.0,
+      "gameEvent": "enemyKilled (boss)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "telegraph",
+      "swiftCase": "Sound.telegraph",
+      "file": "Darkened Path/Audio/sfx_telegraph.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "warning",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 1505,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "Grinding stone with cracks and a rumble.",
+      "feeling": "Something heavy is coming.",
+      "bestContexts": [
+        "slow, heavy telegraphs in Region I"
+      ],
+      "avoidContexts": [
+        "Region II"
+      ],
+      "recommendedVolume": 0.5,
+      "peakLoudnessDb": -18.0,
+      "gameEvent": "hazardCreated (catacombs)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "telegraph-water",
+      "swiftCase": "Sound.telegraphWater",
+      "file": "Darkened Path/Audio/sfx_telegraph_water.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "warning",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 1983,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "Water swelling and churning over a low rumble.",
+      "feeling": "The tide is rising against you.",
+      "bestContexts": [
+        "slow, heavy telegraphs in Region II"
+      ],
+      "avoidContexts": [
+        "Region I"
+      ],
+      "recommendedVolume": 0.5,
+      "peakLoudnessDb": -18.0,
+      "gameEvent": "hazardCreated (ossuary)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "enemy-shot",
+      "swiftCase": "Sound.enemyShot",
+      "file": "Darkened Path/Audio/sfx_enemy_shot.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "whoosh",
+      "tone": "dark",
+      "character": "airy",
+      "durationMs": 1006,
+      "durationBand": "long (>1s)",
+      "intensity": "low",
+      "energy": "A hissing void bolt with a low whoof.",
+      "feeling": "Incoming.",
+      "bestContexts": [
+        "enemy projectile in Region I"
+      ],
+      "avoidContexts": [
+        "Region II"
+      ],
+      "recommendedVolume": 0.7,
+      "peakLoudnessDb": -20.0,
+      "gameEvent": "projectileFired (catacombs)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "enemy-shot-brine",
+      "swiftCase": "Sound.enemyShotBrine",
+      "file": "Darkened Path/Audio/sfx_enemy_shot_brine.wav",
+      "format": "wav",
+      "variants": 3,
+      "category": "whoosh",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 1306,
+      "durationBand": "long (>1s)",
+      "intensity": "low",
+      "energy": "A wet spit with a gurgle and a low whoof.",
+      "feeling": "Something foul flying at you.",
+      "bestContexts": [
+        "enemy projectile in Region II"
+      ],
+      "avoidContexts": [
+        "Region I"
+      ],
+      "recommendedVolume": 0.7,
+      "peakLoudnessDb": -20.0,
+      "gameEvent": "projectileFired (ossuary)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "spawn",
+      "swiftCase": "Sound.spawn",
+      "file": "Darkened Path/Audio/sfx_spawn.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "transition",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 1824,
+      "durationBand": "long (>1s)",
+      "intensity": "low",
+      "energy": "A swelling rumble of crumbling earth and breath.",
+      "feeling": "Something rises.",
+      "bestContexts": [
+        "enemy appears in Region I"
+      ],
+      "avoidContexts": [
+        "Region II"
+      ],
+      "recommendedVolume": 0.6,
+      "peakLoudnessDb": -22.0,
+      "gameEvent": "enemySpawned (catacombs)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "spawn-water",
+      "swiftCase": "Sound.spawnWater",
+      "file": "Darkened Path/Audio/sfx_spawn_water.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "transition",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 2180,
+      "durationBand": "long (>1s)",
+      "intensity": "low",
+      "energy": "Bubbles rise faster and break the surface with a splash.",
+      "feeling": "Something surfaces.",
+      "bestContexts": [
+        "enemy appears in Region II"
+      ],
+      "avoidContexts": [
+        "Region I"
+      ],
+      "recommendedVolume": 0.6,
+      "peakLoudnessDb": -22.0,
+      "gameEvent": "enemySpawned (ossuary)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "boss-roar",
+      "swiftCase": "Sound.bossRoar",
+      "file": "Darkened Path/Audio/sfx_boss_roar.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "warning",
+      "tone": "dark",
+      "character": "impactful",
+      "durationMs": 2505,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A growling, rising vocal roar in a stone hall.",
+      "feeling": "Fear.",
+      "bestContexts": [
+        "Grave Warden intro and phase change"
+      ],
+      "avoidContexts": [
+        "Region II"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -11.0,
+      "gameEvent": "Boss intro/phase (catacombs)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "matriarch-roar",
+      "swiftCase": "Sound.matriarchRoar",
+      "file": "Darkened Path/Audio/sfx_matriarch_roar.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "warning",
+      "tone": "dark",
+      "character": "impactful",
+      "durationMs": 3197,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A lower, gurgling roar frothing with bubbles in a flooded cavern.",
+      "feeling": "Something vast and drowned.",
+      "bestContexts": [
+        "Drowned Matriarch intro and phase change"
+      ],
+      "avoidContexts": [
+        "Region I"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -12.0,
+      "gameEvent": "Boss intro/phase (ossuary)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "charge",
+      "swiftCase": "Sound.charge",
+      "file": "Darkened Path/Audio/sfx_charge.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "warning",
+      "tone": "dark",
+      "character": "mechanical",
+      "durationMs": 1719,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "Armour clanking faster with stomps and a scrape.",
+      "feeling": "A knight charging.",
+      "bestContexts": [
+        "Cursed Sentinel charge"
+      ],
+      "avoidContexts": [
+        "Lamprey"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -17.0,
+      "gameEvent": "enemyChargeStarted",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "charge-lamprey",
+      "swiftCase": "Sound.chargeLamprey",
+      "file": "Darkened Path/Audio/sfx_charge_lamprey.wav",
+      "format": "wav",
+      "variants": 2,
+      "category": "warning",
+      "tone": "sharp",
+      "character": "organic",
+      "durationMs": 1533,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "A rising wet screech with hiss and bubbles.",
+      "feeling": "Teeth coming fast.",
+      "bestContexts": [
+        "Lamprey charge"
+      ],
+      "avoidContexts": [
+        "Sentinel"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -17.0,
+      "gameEvent": "enemyChargeStarted (lamprey)",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "room-clear",
+      "swiftCase": "Sound.roomClear",
+      "file": "Darkened Path/Audio/sfx_room_clear.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "success",
+      "tone": "warm",
+      "character": "premium",
+      "durationMs": 3790,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "Two church bells a fifth apart.",
+      "feeling": "Relief.",
+      "bestContexts": [
+        "room cleared"
+      ],
+      "avoidContexts": [
+        "boss rooms"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -16.0,
+      "gameEvent": "roomCleared",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "fragment",
+      "swiftCase": "Sound.fragment",
+      "file": "Darkened Path/Audio/sfx_fragment.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "notification",
+      "tone": "warm",
+      "character": "premium",
+      "durationMs": 3678,
+      "durationBand": "long (>1s)",
+      "intensity": "medium",
+      "energy": "A soft three-voice choir with a high bell.",
+      "feeling": "A memory returns.",
+      "bestContexts": [
+        "memory fragment found"
+      ],
+      "avoidContexts": [
+        "combat"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -17.0,
+      "gameEvent": "Fragment overlay",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "defeat",
+      "swiftCase": "Sound.defeat",
+      "file": "Darkened Path/Audio/sfx_defeat.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "error",
+      "tone": "dark",
+      "character": "organic",
+      "durationMs": 3793,
+      "durationBand": "long (>1s)",
+      "intensity": "medium-high",
+      "energy": "Two falling cellos, wind and a bell toll.",
+      "feeling": "Loss, but not the end.",
+      "bestContexts": [
+        "player defeated"
+      ],
+      "avoidContexts": [
+        "anything else"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -14.0,
+      "gameEvent": "playerDefeated",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    },
+    {
+      "id": "victory",
+      "swiftCase": "Sound.victory",
+      "file": "Darkened Path/Audio/sfx_victory.wav",
+      "format": "wav",
+      "variants": 1,
+      "category": "achievement",
+      "tone": "warm",
+      "character": "premium",
+      "durationMs": 4296,
+      "durationBand": "long (>1s)",
+      "intensity": "high",
+      "energy": "A four-bell peal over a choir.",
+      "feeling": "Glory.",
+      "bestContexts": [
+        "expedition won"
+      ],
+      "avoidContexts": [
+        "anything else"
+      ],
+      "recommendedVolume": 1.0,
+      "peakLoudnessDb": -15.0,
+      "gameEvent": "Result: victory",
+      "source": "Darkened Path foley.py (pre-rendered offline, physical modelling)",
+      "license": "Original work, part of Darkened Path"
+    }
+  ]
+}

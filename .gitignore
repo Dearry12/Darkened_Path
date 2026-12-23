@@ -1,0 +1,27 @@
+# macOS and Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+.swiftpm/
+
+# Signing
+*.mobileprovision
+*.p12
+*.cer
+*.p8
+
+# Python
+__pycache__/
+*.pyc
+
+# Local working files
+_template_backup/
+Claude outputs/
+Portfolio/
+Tools/Art/*PROMPTS*.md
+
+# Personal-use font, not licensed for sharing
+Tools/Art/Aresink*
